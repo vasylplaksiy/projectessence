@@ -7,18 +7,21 @@
 
 
 .modal {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  left: -200vw;
+  width: 100vw;
   bottom: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
   z-index: 999999 !important;
 
   &.active {
-    display: flex;
+    left: 0;
+    opacity: 1;
   }
 
   &__success {
@@ -41,10 +44,15 @@
   &__overlay {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    left: -200vw;
+    width: 100vw;
     bottom: 0;
     background: rgba(0,0,0, 0.2);
+  }
+
+
+  &.active &__overlay {
+    left: 0;
   }
 
   &__body {
